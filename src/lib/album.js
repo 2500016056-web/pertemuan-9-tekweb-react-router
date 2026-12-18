@@ -43,3 +43,13 @@ export function formatDurasi(ms) {
 export function formatTanggal(iso) {
   return new Date(iso).toLocaleDateString('id-ID', { dateStyle: 'long' })
 }
+
+export function tautanAppleMusic(album) {
+  return `https://music.apple.com/id/album/${album.itunesId}`
+}
+
+// Album yang tidak ditemukan di Spotify membuka pencarian judul dan artisnya.
+export function tautanSpotify(album) {
+  if (album.spotify) return album.spotify
+  return `https://open.spotify.com/search/${encodeURIComponent(`${album.judul} ${album.artis}`)}`
+}

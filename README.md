@@ -1,6 +1,6 @@
 # rMusic
 
-Katalog 140 album Indonesia dan mancanegara, lengkap dengan daftar lagu dan cuplikan audionya. Dibuat untuk Praktikum 9 Teknologi Web (React Router).
+Katalog 213 album Indonesia dan mancanegara, lengkap dengan daftar lagu dan cuplikan audionya. Dibuat untuk Praktikum 9 Teknologi Web (React Router).
 
 ## Menjalankan
 

@@ -5,10 +5,11 @@ import Piringan from '../components/Piringan'
 import DaftarLagu from '../components/DaftarLagu'
 import VideoLatar from '../components/VideoLatar'
 import TombolJeda from '../components/TombolJeda'
+import BadgeSpotify from '../components/BadgeSpotify'
 import NotFound from './NotFound'
 import { useTerlihat } from '../hooks/useTerlihat'
 import { ambilDetail } from '../lib/itunes'
-import { formatTanggal, gayaWarna } from '../lib/album'
+import { formatTanggal, gayaWarna, tautanAppleMusic } from '../lib/album'
 
 function DetailAlbum() {
   const { id } = useParams()
@@ -131,6 +132,18 @@ function IsiDetail({ album, sebelum, sesudah }) {
               <p className="mt-5 text-2xl font-medium">
                 {album.artis}, {album.tahun}
               </p>
+              {/* Aturan iTunes: cuplikan dan sampul harus disertai tautan ke albumnya di Apple. */}
+              <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
+                <a
+                  href={tautanAppleMusic(album)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex rounded-[7px] transition-opacity hover:opacity-80 active:opacity-60"
+                >
+                  <img src="/apple-music.svg" alt="Listen on Apple Music" width="140" height="41" />
+                </a>
+                <BadgeSpotify album={album} />
+              </div>
             </div>
           </div>
         </div>
